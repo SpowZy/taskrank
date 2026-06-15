@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskrank"
+version = "0.1.0"
+description = "Multi-objective learning-to-rank engine for two-sided marketplaces, with cold-start tasker uplift, A/B testing and MLOps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SpowZy" }]
+keywords = ["learning-to-rank", "marketplace", "multi-objective", "xgboost", "lambdamart", "mlops", "ab-testing"]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.5",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "matplotlib>=3.8",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+taskrank-train = "taskrank.pipeline.train:main"
+taskrank-eval = "taskrank.pipeline.evaluate:main"
+taskrank-demo = "taskrank.pipeline.demo:main"
+
+[tool.setuptools.packages.find]
+include = ["taskrank*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

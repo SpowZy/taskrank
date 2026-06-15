@@ -1,0 +1,16 @@
+# Small, fast override used by CI for an end-to-end smoke test.
+# Unspecified keys fall back to the built-in defaults.
+seed: 7
+
+data:
+  n_sessions: 600
+  test_size: 0.25
+
+model:
+  n_estimators: 80
+  aux_n_estimators: 80
+  early_stopping_rounds: 15
+
+ab_test:
+  n_sessions: 1500
+  n_bootstrap: 300

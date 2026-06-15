@@ -1,0 +1,56 @@
+# TaskRank, default configuration
+# Every component reads from this file. Override any key on the CLI via --config.
+
+seed: 42
+
+data:
+  n_sessions: 4000          # number of search sessions (LTR "queries")
+  min_candidates: 6         # candidate taskers shown per session (min)
+  max_candidates: 14        # candidate taskers shown per session (max)
+  new_tasker_fraction: 0.30 # share of candidates that are new/inexperienced
+  categories: [cleaning, handyman, moving, furniture_assembly, delivery, yard_work]
+  regions: [NYC, SF, LA, CHI, BOS]
+  take_rate: 0.15           # marketplace commission on booking value
+  position_bias_eta: 1.0    # examination prob ~ 1 / (rank+1)^eta  (position bias)
+  rating_noise_new: 0.80    # displayed-rating noise for new taskers (high uncertainty)
+  rating_noise_exp: 0.25    # displayed-rating noise for experienced taskers
+  test_size: 0.25           # session-level holdout fraction
+
+model:
+  ranker_objective: "rank:ndcg"   # LambdaMART
+  n_estimators: 400
+  learning_rate: 0.05
+  max_depth: 6
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5.0
+  reg_lambda: 1.0
+  ndcg_eval_at: [5, 10]
+  early_stopping_rounds: 40
+  aux_n_estimators: 300           # for revenue / satisfaction regressors
+
+objectives:
+  normalize: "minmax"             # within-session normalization of each objective
+  weights:
+    close: 0.50                   # booking propensity (close rate)
+    revenue: 0.30                 # expected revenue contribution
+    satisfaction: 0.20            # expected customer satisfaction
+
+uplift:
+  enabled: true
+  exploration_coef: 0.15          # UCB-style optimism bonus (uncertainty ~ 1/sqrt(1+past_tasks))
+  new_tasker_boost: 0.10          # additional fairness boost for brand-new taskers
+
+evaluation:
+  top_k: 5
+  n_sim_sessions: 4000
+
+ab_test:
+  n_sessions: 8000
+  n_bootstrap: 2000
+  alpha: 0.05
+  seed: 7
+
+serving:
+  model_dir: "artifacts"
+  top_k: 5
