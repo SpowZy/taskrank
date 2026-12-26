@@ -1,5 +1,6 @@
 # TaskRank: multi-objective ranking for two-sided marketplaces
 
+[![CI](https://github.com/SpowZy/taskrank/actions/workflows/ci.yml/badge.svg)](https://github.com/SpowZy/taskrank/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Tests](https://img.shields.io/badge/tests-24%20passing-brightgreen)
